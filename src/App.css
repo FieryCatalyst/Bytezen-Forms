@@ -30,7 +30,12 @@
 
 .brand-logo {
   width: 170px;
-  height: auto;
+  aspect-ratio: 1;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(139, 216, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(3, 10, 24, 0.3);
   display: block;
 }
 
@@ -196,6 +201,8 @@ button {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
+  border: 3px solid rgba(139, 216, 255, 0.6);
+  box-shadow: 0 18px 40px rgba(3, 10, 24, 0.4);
   position: relative;
   z-index: 1;
 }
