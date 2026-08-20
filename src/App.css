@@ -197,8 +197,9 @@ button {
 }
 
 .hero-logo {
-  width: min(260px, 70%);
+  width: min(260px, 70vw);
   aspect-ratio: 1;
+  height: min(260px, 70vw);
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid rgba(139, 216, 255, 0.6);
@@ -905,6 +906,7 @@ td {
 
   .brand-logo {
     width: min(140px, 48vw);
+    height: min(140px, 48vw);
   }
 
   .hero-copy h1 {
@@ -940,6 +942,7 @@ td {
 
   .hero-logo {
     width: min(170px, 54vw);
+    height: min(170px, 54vw);
   }
 
   .topnav {
