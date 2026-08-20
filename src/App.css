@@ -3,9 +3,9 @@
 .auth-shell,
 .admin-shell,
 .success-shell {
-  width: min(1200px, calc(100% - 24px));
+  width: min(1200px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 20px 0 48px;
+  padding: clamp(12px, 3vw, 20px) 0 48px;
 }
 
 .topbar,
@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 18px 20px;
+  padding: clamp(14px, 2.4vw, 18px) clamp(14px, 3vw, 20px);
   border: 1px solid rgba(148, 163, 184, 0.18);
   background: rgba(15, 23, 42, 0.48);
   backdrop-filter: blur(16px);
@@ -38,6 +38,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
+  min-width: 0;
 }
 
 .topnav a {
@@ -46,6 +47,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .landing-page {
@@ -138,7 +140,8 @@ button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  min-height: 44px;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
 }
 
 .primary-button {
@@ -190,6 +193,9 @@ button {
 
 .hero-logo {
   width: min(260px, 70%);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
   position: relative;
   z-index: 1;
 }
@@ -362,7 +368,8 @@ button {
   color: #edf6ff;
   padding: 16px 18px;
   min-height: 118px;
-  transition: all 0.2s ease;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  overflow-wrap: anywhere;
 }
 
 .dept-card.selected,
@@ -588,6 +595,7 @@ textarea {
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .form-actions {
@@ -696,6 +704,7 @@ textarea {
 
 .table-wrapper {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -843,6 +852,22 @@ td {
   .progress-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .admin-header {
+    align-items: stretch;
+  }
+
+  .admin-actions,
+  .admin-actions button,
+  .form-actions,
+  .form-actions button {
+    width: 100%;
+  }
+
+  .admin-actions,
+  .form-actions {
+    gap: 10px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -851,7 +876,8 @@ td {
   .auth-shell,
   .admin-shell,
   .success-shell {
-    width: min(100% - 12px, 1200px);
+    width: min(100% - 20px, 1200px);
+    padding-bottom: 28px;
   }
 
   .topbar,
@@ -871,10 +897,113 @@ td {
   }
 
   .brand-logo {
-    width: 140px;
+    width: min(140px, 48vw);
   }
 
   .hero-copy h1 {
-    font-size: 2.5rem;
+    font-size: clamp(2.25rem, 12vw, 3.2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-section {
+    gap: 14px;
+    padding: 14px 0 4px;
+  }
+
+  .hero-copy,
+  .hero-card,
+  .info-panel,
+  .feature-grid,
+  .department-overview,
+  .why-grid,
+  .process-section,
+  .faq-block,
+  .auth-card,
+  .success-card,
+  .application-card,
+  .stats-panel,
+  .table-card,
+  .detail-card {
+    border-radius: 16px;
+  }
+
+  .hero-card {
+    min-height: 190px;
+  }
+
+  .hero-logo {
+    width: min(170px, 54vw);
+  }
+
+  .topnav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .topnav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  .cta-row,
+  .cta-row button,
+  .section-headline,
+  .selection-summary {
+    width: 100%;
+  }
+
+  .cta-row button {
+    flex: 1 1 100%;
+  }
+
+  .section-headline,
+  .selection-summary {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .selection-summary {
+    display: grid;
+  }
+
+  .progress-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 12px 0 16px;
+  }
+
+  .progress-step {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+
+  .progress-step small {
+    font-size: 0.6rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .application-card,
+  .auth-card,
+  .success-card {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  .table-header,
+  .detail-header {
+    align-items: flex-start;
+  }
+
+  .detail-header select {
+    width: 100%;
   }
 }
