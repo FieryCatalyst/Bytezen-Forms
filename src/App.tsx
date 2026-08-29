@@ -33,7 +33,7 @@ const emptyForm: ApplicationForm = {
 
 const DEMO_APPLICATIONS_KEY = 'bytezen-demo-applications'
 const DEMO_ADMIN_KEY = 'bytezen-demo-admin'
-const FORM_CLOSES_AT = new Date('2026-08-30T00:00:00+05:30')
+const FORM_CLOSES_AT = new Date('2026-09-03T00:00:00+05:30')
 const DEMO_DEFAULTS: ApplicationRecord[] = [
   {
     id: 'demo-1',
