@@ -134,6 +134,30 @@
   flex-wrap: wrap;
 }
 
+.closed-message {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.9rem 1.3rem;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 14px;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.3);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.closed-card {
+  text-align: center;
+}
+
+.closed-card p:not(.eyebrow) {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  color: rgba(226, 232, 240, 0.76);
+}
+
 .primary-button,
 .secondary-button,
 .ghost-button,

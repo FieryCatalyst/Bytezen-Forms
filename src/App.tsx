@@ -33,6 +33,7 @@ const emptyForm: ApplicationForm = {
 
 const DEMO_APPLICATIONS_KEY = 'bytezen-demo-applications'
 const DEMO_ADMIN_KEY = 'bytezen-demo-admin'
+const FORM_CLOSES_AT = new Date('2026-08-30T00:00:00+05:30')
 const DEMO_DEFAULTS: ApplicationRecord[] = [
   {
     id: 'demo-1',
@@ -241,6 +242,15 @@ function App() {
   const [yearFilter, setYearFilter] = useState('All')
   const [dateFilter, setDateFilter] = useState('')
   const [notice, setNotice] = useState('')
+  const [isFormClosed, setIsFormClosed] = useState(() => new Date() >= FORM_CLOSES_AT)
+
+  useEffect(() => {
+    const remaining = FORM_CLOSES_AT.getTime() - Date.now()
+    if (remaining <= 0) return
+
+    const timer = window.setTimeout(() => setIsFormClosed(true), remaining)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -351,6 +361,11 @@ function App() {
   }, [view])
 
   const handleSubmitApplication = async () => {
+    if (isFormClosed) {
+      setNotice('The form is closed.')
+      return
+    }
+
     if (!validateAndAdvance()) return
 
     setIsSubmitting(true)
@@ -811,9 +826,13 @@ function App() {
               Join the community building the next generation of technology, creativity and innovation at DCAC.
             </p>
             <div className="cta-row">
-              <button type="button" className="primary-button" onClick={() => setView('application')}>
-                START APPLICATION →
-              </button>
+              {isFormClosed ? (
+                <div className="closed-message" role="status">The form is closed.</div>
+              ) : (
+                <button type="button" className="primary-button" onClick={() => setView('application')}>
+                  START APPLICATION →
+                </button>
+              )}
               <button type="button" className="secondary-button" onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>
                 EXPLORE BYTEZEN
               </button>
@@ -1171,7 +1190,24 @@ function App() {
     </div>
   )
 
-  const renderApplicationPage = () => (
+  const renderApplicationPage = () => {
+    if (isFormClosed) {
+      return (
+        <div className="success-shell">
+          <div className="success-card closed-card">
+            <img src={bytezenLogo} alt="ByteZen logo" className="brand-logo auth-logo" />
+            <p className="eyebrow">APPLICATIONS CLOSED</p>
+            <h2>The form is closed.</h2>
+            <p>Applications for ByteZen Recruitment 2026–27 are no longer being accepted.</p>
+            <button type="button" className="primary-button" onClick={() => setView('landing')}>
+              RETURN HOME
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    return (
     <div className="app-shell">
       <header className="application-header">
         <div className="brand-wrap" aria-label="ByteZen recruitment application">
@@ -1219,7 +1255,8 @@ function App() {
         </div>
       </div>
     </div>
-  )
+    )
+  }
 
   return (
     <>
