@@ -33,7 +33,7 @@ const emptyForm: ApplicationForm = {
 
 const DEMO_APPLICATIONS_KEY = 'bytezen-demo-applications'
 const DEMO_ADMIN_KEY = 'bytezen-demo-admin'
-const FORM_CLOSES_AT = new Date('2026-09-04T00:00:00+05:30')
+const FORM_CLOSES_AT = new Date('2026-09-12T00:00:00+05:30')
 const DEMO_DEFAULTS: ApplicationRecord[] = [
   {
     id: 'demo-1',
@@ -202,7 +202,7 @@ const getStepValidation = (form: ApplicationForm, stepIndex: number) => {
     if (!form.whyBytezen.trim()) errors.whyBytezen = 'This answer is required.'
     if (!form.contribution.trim()) errors.contribution = 'This answer is required.'
     if (!form.proudProject.trim()) errors.proudProject = 'This answer is required.'
-    if (!form.learningGoals.trim()) errors.learningGoals = 'This answer is required.'
+    if (!form.learningGoals.trim()) errors.learningGoals = 'This answer is required.' 
   }
 
   return errors
